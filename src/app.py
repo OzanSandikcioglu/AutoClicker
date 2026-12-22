@@ -39,8 +39,9 @@ class AutoClicker:
         self._center_window()
 
         # -- State --
-        self.lang = "EN"
-        self.theme = "dark"
+        saved = settings.load()
+        self.lang = saved["lang"]
+        self.theme = saved["theme"]
         self.clicking = False
         self.click_count = 0
         self.click_thread = None
@@ -65,10 +66,11 @@ class AutoClicker:
                      "btn": "left", "type": "single"}
 
         # -- Variables --
-        self.v_hours = tk.StringVar(value="0")
-        self.v_min = tk.StringVar(value="0")
-        self.v_sec = tk.StringVar(value="0")
-        self.v_ms = tk.StringVar(value="100")
+        hours, minutes, seconds, ms = saved["interval"]
+        self.v_hours = tk.StringVar(value=hours)
+        self.v_min = tk.StringVar(value=minutes)
+        self.v_sec = tk.StringVar(value=seconds)
+        self.v_ms = tk.StringVar(value=ms)
         self.v_click_type = tk.StringVar(value="single")
         self.v_mbtn = tk.StringVar(value="left")
         self.v_repeat = tk.StringVar(value="forever")
@@ -80,7 +82,6 @@ class AutoClicker:
         self.v_mode = tk.StringVar(value=self.mode)
         
         # -- Hotkey binding state --
-        saved = settings.load()
         self.v_hotkey_str = saved["hotkey"]
         self.v_rec_hotkey_str = saved["rec_hotkey"]
         self.binding_target = None      # "main" or "record" while binding
@@ -772,9 +773,17 @@ class AutoClicker:
     #  LANGUAGE & THEME SWITCHING
     # =========================================================================
 
+    def _save_settings(self):
+        settings.save({
+            "hotkey": self.v_hotkey_str, "rec_hotkey": self.v_rec_hotkey_str,
+            "lang": self.lang, "theme": self.theme,
+            "interval": [var.get() or "0" for var in
+                         (self.v_hours, self.v_min, self.v_sec, self.v_ms)]})
+
     def _toggle_theme(self):
         self.theme = "light" if self.theme == "dark" else "dark"
         self._apply_theme()
+        self._save_settings()
 
     def _on_lang_var(self):
         self._set_lang(self.v_lang.get())
@@ -785,6 +794,7 @@ class AutoClicker:
         self.lang = code
         if self.v_lang.get() != code:
             self.v_lang.set(code)
+        self._save_settings()
 
         self.w["sub"].config(text=self._t("subtitle"))
         self.w["int_title"].config(text=self._upper(self._t("interval_title")))
@@ -1034,6 +1044,7 @@ class AutoClicker:
             return
         self._join_worker()        # never leave two click loops running at once
         self._snapshot_config()
+        self._save_settings()      # the interval, in case we are never closed
         self.clicking = True
         self.click_count = 0
         self._shown_count = -1
@@ -1165,7 +1176,7 @@ class AutoClicker:
             self.v_rec_hotkey_str = name
         else:
             self.v_hotkey_str = name
-        settings.save(self.v_hotkey_str, self.v_rec_hotkey_str)
+        self._save_settings()
         self._sync_mouse_listener()
         self._update_hotkey_ui()
 
@@ -1256,6 +1267,7 @@ class AutoClicker:
 
     def _on_close(self):
         self.clicking = False
+        self._save_settings()
         self.rec_border.hide()
         self._join_worker()
         if self._pump_id is not None:
