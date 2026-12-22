@@ -14,7 +14,8 @@ from pynput.mouse import Listener as MouseListener
 from src.translations import TRANSLATIONS, CLICK_KEYS, MBTN_KEYS, LANG_ORDER
 from src.themes import THEMES
 from src.mouse import (HOLD_SECONDS, INJECT_TAG, begin_high_resolution_timer,
-                       end_high_resolution_timer, is_injected_event, keep_awake,
+                       end_high_resolution_timer, is_button_down,
+                       is_injected_event, keep_awake,
                        is_shell_window, top_level_at, top_level_of, win32_click_mouse,
                        win32_move_mouse, win32_press_mouse, win32_release_mouse)
 from src.hotkey import get_key_name, get_mouse_name, is_mouse_hotkey
@@ -27,6 +28,7 @@ class AutoClicker:
     WIDTH, HEIGHT = 440, 772
     MIN_INTERVAL = 0.001      # fastest the interval boxes may ask for
     DEFAULT_INTERVAL = 0.1    # used when every box is empty or zero
+    REPRESS_GAP = 0.08        # long enough for a game to see the release
     MOVE_SETTLE = 0.015       # let a window notice the pointer before clicking
 
     def __init__(self, root):
@@ -927,8 +929,19 @@ class AutoClicker:
         self._post(lambda: self.w["st_lbl"].config(
             text=self._t("holding"), fg=self._c("accent_gold")))
         self.click_count = 1
+        held = False
         try:
             while not self._stop_evt.is_set():
+                if is_button_down(btn):
+                    held = True
+                elif held:
+                    # The user clicked and let go, which ended our hold too.
+                    # Pressing again at once is too quick for a game to notice,
+                    # and further downs do not count as a new press, so leave
+                    # a visible gap first.
+                    held = False
+                    if self._stop_evt.wait(self.REPRESS_GAP):
+                        break
                 if not win32_press_mouse(btn):
                     self._report_blocked()
                 # Keep reinforcing the down signal so game engines register it.

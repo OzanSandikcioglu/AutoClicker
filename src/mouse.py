@@ -64,6 +64,8 @@ user32.SendInput.argtypes = (wintypes.UINT, ctypes.POINTER(Input), ctypes.c_int)
 user32.SendInput.restype = wintypes.UINT
 user32.GetMessageExtraInfo.argtypes = ()
 user32.GetMessageExtraInfo.restype = wintypes.LPARAM
+user32.GetAsyncKeyState.argtypes = (ctypes.c_int,)
+user32.GetAsyncKeyState.restype = ctypes.c_short
 user32.GetSystemMetrics.argtypes = (ctypes.c_int,)
 user32.GetSystemMetrics.restype = ctypes.c_int
 user32.GetCursorPos.argtypes = (ctypes.POINTER(wintypes.POINT),)
@@ -103,6 +105,8 @@ _UP_FLAGS = {"left": MOUSEEVENTF_LEFTUP,
              "right": MOUSEEVENTF_RIGHTUP,
              "mid": MOUSEEVENTF_MIDDLEUP}
 
+_VIRTUAL_KEYS = {"left": 0x01, "right": 0x02, "mid": 0x04}
+
 # How long a button stays down so games catch the frame.
 HOLD_SECONDS = 0.020
 
@@ -133,6 +137,11 @@ def win32_press_mouse(btn_str):
 def win32_release_mouse(btn_str):
     """Send a mouse button up event via DirectInput."""
     return _send(_UP_FLAGS.get(btn_str, MOUSEEVENTF_LEFTUP))
+
+
+def is_button_down(btn_str):
+    """Whether Windows currently considers the button pressed, by anyone."""
+    return user32.GetAsyncKeyState(_VIRTUAL_KEYS.get(btn_str, 0x01)) < 0
 
 
 def win32_click_mouse(btn_str, count=1, hold=HOLD_SECONDS, gap=None):
