@@ -11,6 +11,7 @@ import tkinter as tk
 from pynput.keyboard import Key, Listener as KeyboardListener
 from pynput.mouse import Listener as MouseListener
 
+from src import settings
 from src.translations import TRANSLATIONS, CLICK_KEYS, MBTN_KEYS, LANG_ORDER
 from src.themes import THEMES
 from src.mouse import (HOLD_SECONDS, INJECT_TAG, begin_high_resolution_timer,
@@ -79,8 +80,9 @@ class AutoClicker:
         self.v_mode = tk.StringVar(value=self.mode)
         
         # -- Hotkey binding state --
-        self.v_hotkey_str = "F6"
-        self.v_rec_hotkey_str = "F5"
+        saved = settings.load()
+        self.v_hotkey_str = saved["hotkey"]
+        self.v_rec_hotkey_str = saved["rec_hotkey"]
         self.binding_target = None      # "main" or "record" while binding
         self._rec_held = False
 
@@ -1163,6 +1165,7 @@ class AutoClicker:
             self.v_rec_hotkey_str = name
         else:
             self.v_hotkey_str = name
+        settings.save(self.v_hotkey_str, self.v_rec_hotkey_str)
         self._sync_mouse_listener()
         self._update_hotkey_ui()
 
