@@ -2,216 +2,50 @@
 
 **🇹🇷 Türkçe: [README.tr.md](README.tr.md)**
 
+A free, open-source auto clicker for Windows. It clicks for you until you stop it, or records a sequence of clicks and repeats it.
+
 ## [⬇️ Download AutoClicker.exe](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe)
 
-One file. Download it, open it, done.
+One file, nothing to install. Windows only.
 
-A premium, lightweight, and universal Auto Clicker application built with Python and Tkinter. Featuring a modern responsive UI, custom hotkey binding, multiple languages, and DirectInput support for 3D/DirectX games.
+## How to use
 
-> **Windows only.** The click engine is built on the Windows `SendInput` API, so the app does not run on macOS or Linux.
+1. Open `AutoClicker.exe` and answer **Yes** when Windows asks for permission. Some games ignore clicks without it.
+2. Choose the interval, click type and mouse button.
+3. Put the pointer on your target and press **F6**. Press it again to stop.
 
----
+**To repeat a sequence of clicks:** press **F5**, click the places you want in order, press **F5** again, then **F6** to play it. A red frame around the screen shows that recording is on. Playback moves the real pointer, so stop it with **F6**. Patterns are forgotten when you close the app.
 
-## ✨ Features
+Both hotkeys can be changed in the window, to another key or a mouse side button.
 
-- **Universal DirectX/DirectInput Support:** Utilizes low-level Windows `SendInput` API with a custom frame-hold delay to work inside games (tested on *Trove* and other MMOs).
-- **Custom Hotkey Binding:** Click the hotkey button and press any key - or a mouse side button - to set your start/stop toggle (`Esc` cancels). Holding the key down toggles once instead of repeatedly, and a hotkey bound to an ordinary character will not fire while you are typing into the interval boxes.
-- **Mouse Buttons as Hotkeys:** The thumb buttons most gaming mice carry (`Mouse 4` / `Mouse 5`, and the wheel click as `Mouse 3`) can be bound just like a key, so the clicker can be toggled without leaving the mouse. Clicks the app injects itself are filtered out, while a macro button forwarded by mouse driver software still registers.
-- **Pattern Mode:** Record a sequence of clicks - where each one lands, which button it used, and how long you paused before it - then replay that sequence until you stop it, or for a set length of time. A red frame around the screen shows while recording is on, since the window itself is usually behind whatever you are clicking.
-- **Three Click Types:** Single, double, or hold down - with the left, right, or middle mouse button.
-- **Hold Down Mode (Basılı Tut):** Continuously sends mouse down signals (reinforced every 25ms) so game engines register the hold. The button is always released when you stop or close the app, so it can never be left stuck down.
-- **Precise Click Interval:** Set the interval in hours, minutes, seconds, and milliseconds (down to 1ms). The schedule is deadline based so it does not drift, and edits apply while it is still running.
-- **Safe to Leave Running:** Clicks the app injects are ignored by its own window, so a cursor resting over the START button cannot switch the clicker off. Windows is also asked to stay awake for as long as clicking is active.
-- **Runs as Administrator:** Windows silently discards injected clicks aimed at a window running at a higher integrity level - `SendInput` reports success anyway - which is why some games ignore a clicker for no visible reason. The release EXE carries a `requestedExecutionLevel="requireAdministrator"` manifest, so it raises the UAC prompt at launch and its clicks land.
-- **Multiple Languages:** Instant UI translation for **English**, **Türkçe**, **Deutsch**, **Español**, **Français**, and **中文**.
-- **Dark/Light Mode:** A sun/moon switch in the header flips the whole window instantly.
+## Features
 
----
+- Single click, double click or hold, with the left, right or middle button
+- Intervals from hours down to milliseconds
+- Pattern recording, repeated until you stop it or for a set time
+- Keeps the PC awake while it runs
+- Six languages, dark and light theme
 
-## 🎮 The Interface
+## Troubleshooting
 
-| Control | What it does |
-| :--- | :--- |
-| **Click Interval** | Time between clicks, summed across the four boxes. `0 / 0 / 1 / 500` means one click every 1.5 seconds. Digits only; leaving every box empty falls back to 100ms. |
-| **Click Type** | `Single` one click per interval, `Double` two rapid clicks per interval, `Hold` presses the button and keeps it down until you stop. |
-| **Mouse Btn** | Which button is sent: left, right, or middle. |
-| **Start** | Global start/stop key for whichever mode is showing, `F6` by default. Click the button, then press the key or mouse side button you want; `Esc` cancels the binding. It works even while another window (or a game) has focus. |
-| **Rec** | Starts and ends a pattern recording, `F5` by default, and only shown in Pattern mode. Pressing it from the Clicker tab switches to Pattern and starts recording. One key cannot be bound to both jobs. |
-| **START / STOP** | Same toggle as the hotkey. The bar turns teal and the status dot turns green while clicking. |
-| **Clicks** | How many clicks have been sent since the current run started. |
-| **Clicker / Pattern** | The two tabs under the toolbar. **Clicker** repeats one click where the pointer already is; **Pattern** replays a recorded sequence. Neither can be switched while something is running. |
-| **Lang / Theme** | Language buttons and the dark/light switch; both apply instantly. |
+- **"Windows protected your PC":** the app is not code signed, so Windows does not recognise it. Click **More info**, then **Run anyway**.
+- **Antivirus flags it or the file disappears:** auto clickers are often flagged. Look in **Windows Security → Protection history**. If you trust the app you can restore it there, or build it yourself.
+- **It does not click in a game:** try borderless window mode. Games with kernel-level anti-cheat may block simulated clicks completely.
+- **"Failed to load Python DLL":** you have an old version. Download the current one above.
 
-Clicks land wherever the mouse cursor happens to be - park the cursor on the target first, then start with the hotkey.
+## Build from source
 
----
+Needs Windows and Python 3.10 or newer.
 
-## 🔁 Pattern Mode
-
-The **Pattern** tab records where you click instead of hammering one spot.
-
-1. Switch to **Pattern** and press **Record** - or just press the **Rec key** (`F5`), which switches tabs and starts recording for you.
-2. Click your way through whatever you want repeated, in order. Each click is stored with its position, its button, and the pause you left before it.
-3. **Press the Rec key again** to finish. The window will have gone behind whatever you clicked, and the key saves you from hunting for it - pressing **Finish** on the window works too.
-4. Pick **Until stopped** or a **For** duration, set the **Gap** between passes, and press START or your hotkey.
-
-| Detail | Behaviour |
-| :--- | :--- |
-| Clicks on the AutoClicker window | Not recorded, so pressing **Finish** never becomes part of the pattern. |
-| Clicks on the taskbar | Not recorded either. Going back to the window through the taskbar was the easiest way to get a click into the pattern that you never meant to record. |
-| Knowing it is recording | A red frame runs around the screen for as long as a recording is on. It is click-through, so it never swallows a click at the edge, and it never takes focus from what you are working in. |
-| A stray click | **Undo** removes the last step; **Clear** throws the whole pattern away. |
-| Side buttons while recording | Ignored - the click engine can only send left, right and middle. |
-| Your own timing | Kept. Replay waits exactly as long as you did between clicks, with a 10 second cap on any single pause. |
-| Length | Up to 200 clicks per pattern. |
-| Where the pointer ends up | On the last point it clicked. Playback moves the real cursor, so leave the mouse alone while it runs and stop it with the hotkey. |
-| Saving | Patterns live in memory only. Closing the app forgets them. |
-
----
-
-## 📥 Which download do I need?
-
-GitHub offers two different downloads and they are not interchangeable:
-
-| You want to... | Do this | What you actually get |
-| :--- | :--- | :--- |
-| **Just use the clicker** | [**Download `AutoClicker.exe`**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe) | The whole app in one file. No Python, no unzipping, nothing to install. |
-| **Read or modify the code** | The green **Code** button → *Download ZIP*, or `git clone` | The source only, about 70 KB. It contains **no executable** - you would have to build one. |
-
-> The green **Code** button at the top of the page is the one most people press first, and it is the wrong one if you only want to run the clicker: it hands you Python files, not an app.
-
----
-
-## 🚀 How to Use (Pre-compiled EXE)
-
-1. [**Download `AutoClicker.exe`**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe). It is a single file: keep it wherever you like.
-2. Run it and accept the Windows User Account Control (UAC) prompt - it is required to send clicks into games.
-3. Set your interval, click type, and mouse button.
-4. Move the cursor onto whatever you want clicked and press **F6** (or your own hotkey) to start. Press it again to stop.
-
-<details>
-<summary><b>Never done this before? Open this for the step-by-step version.</b></summary>
-
-### 1. Download the file
-
-[**Click here**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe) and the download starts. The file lands in your **Downloads** folder. Drag it onto your desktop so you can find it easily next time.
-
-### 2. Open the app
-
-Double-click **AutoClicker.exe**. It takes a few seconds to appear, because it unpacks itself first.
-
-Up to two windows can appear. Both are normal:
-
-**🔵 A blue window saying "Windows protected your PC"**
-
-This means Windows has not seen the app before - not that it is harmful. Click the small **More info** text, then press the **Run anyway** button that appears.
-
-**🛡️ A window asking "Do you want to allow this app to make changes to your device?"**
-
-Say **Yes**. The app does not start without it, because Windows blocks unprivileged programs from sending clicks into some games.
-
-### 3. Set it up
-
-- **Click Interval** - how long between clicks. Four boxes: Hours / Min / Sec / ms. Digits only. `100` in the ms box means ten clicks a second; for something slow, put `1` in the Sec box.
-- **Click Type** - `Single` a normal click, `Double` a double click, `Hold` holds the button down (for mining, continuous fire, and so on).
-- **Mouse Btn** - which button gets clicked: Left, Right or Middle.
-- **Hotkey** - the start/stop key, **F6** to begin with. To change it, click the button and then press the key you want; a mouse side button works too. **Esc** cancels.
-
-### 4. Run it
-
-1. Move the mouse pointer over the thing you want clicked.
-2. Press **F6** (or click the blue **START** bar).
-3. Clicking starts and the counter at the bottom right goes up.
-4. Press **F6** again to stop.
-
-Clicks go wherever the pointer is sitting, so put the pointer in place first, then start.
-
-### Removing it
-
-Delete **AutoClicker.exe**. That is all - the app installs nothing and writes nothing to the registry. While it runs it unpacks itself into a temporary folder, which it removes when you close it.
-
-</details>
-
----
-
-## 🧩 Troubleshooting
-
-**Windows Defender or my antivirus flags the download.**
-Auto clickers inject synthetic input, which is exactly what input-stealing malware does, so heuristic scanners flag them as a matter of course. The EXE is also unsigned, and a single-file build unpacks itself when it starts, which some scanners distrust on its own. Only a code signing certificate really settles that. Build it yourself from source (below) if you would rather not trust the release binary.
-
-**I ran it once, then the file disappeared - after closing it or after a restart.**
-The app did not delete itself: Windows Defender quarantined it. An unsigned executable whose whole job is injecting input is the exact shape its cloud protection ("block at first sight") and its potentially-unwanted-app filter act on, and that verdict often arrives *after* the first run or at the next scan - which is why the file seems to vanish on its own later. Open **Windows Security -> Protection history** to find the entry; if you trust the build you can restore it from there and add an exclusion.
-
-Passing the file around through chat apps makes this much more likely, because the copy arrives stamped as internet-sourced with no download reputation behind it. Send people the [Releases](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest) link instead of the file itself. Note that auto-clicker blocking is a policy call, not always a mistaken one: Windows 11 enables potentially-unwanted-app blocking by default, so a machine can remove it while yours keeps it happily.
-
-**The status bar says "Blocked by Windows".**
-`SendInput` itself was rejected, which happens while the UAC dialog or the lock screen owns the secure desktop. Dismiss it and start again. Note that this message cannot appear for the integrity-level case described below: Windows discards that input without reporting any failure at all.
-
-**Clicks work on the desktop but not inside my game.**
-The usual cause is that AutoClicker is not running as administrator, so Windows drops the clicks before the game ever sees them - close it, right click `AutoClicker.exe` and choose *Run as administrator*. The release build asks for that by itself, so this mostly bites when the UAC prompt was declined or when running from source. If it is already elevated, the game may only read raw input, and competitive titles with kernel-level anti-cheat deliberately reject injected input; no user-mode clicker reaches those.
-
-**My mouse's macro button will not bind as a hotkey.**
-Bindable buttons are the wheel click and the two thumb buttons - shown as `Mouse 3`, `Mouse 4` and `Mouse 5` - because those are the ones Windows reports as ordinary mouse buttons. Left and right are refused on purpose: binding one of them would mean every click in the interface toggles the clicker, including the clicks you would need to bind something else.
-
-Buttons beyond those are usually handled entirely inside the mouse's own driver and never reach Windows as mouse input at all. The way around that is the mouse's configuration software (Logitech G HUB, Razer Synapse, and so on): map the button to a keyboard key - an unused function key such as `F9` works well - and then bind that key here. A button the driver forwards this way is injected input, and the app deliberately accepts it; only clicks it injected itself are ignored.
-
-Note that a bound mouse button keeps doing its normal job as well. Binding `Mouse 5` does not stop it from being "forward" in your browser.
-
-**The hotkey does nothing while I am editing an interval box.**
-That is intentional for hotkeys bound to an ordinary character or digit, so typing `5` into a box cannot start the clicker. Function keys such as `F6` are unaffected, and stopping is never blocked.
-
-**"Failed to load Python DLL" when opening the `.exe`.**
-That is a build from before v1.8.0, which only worked with its `_internal` folder beside it. Download the current `AutoClicker.exe`; it is one self-contained file.
-
----
-
-## 🛠️ Build from Source (For Developers)
-
-### Prerequisites
-Windows, and Python 3.10 or newer.
-
-### 1. Clone and Install Dependencies
 ```bash
 git clone https://github.com/OzanSandikcioglu/AutoClicker.git
 cd AutoClicker
 pip install -r requirements.txt
-```
-That installs `pynput`, which is the only thing needed to run the app. PyInstaller is only required to build the EXE, and `build.bat` installs it on its own.
-
-### 2. Run the App
-```bash
 python auto_clicker.py
 ```
-Running from source does not elevate on its own. Start the terminal as administrator whenever you need clicks to land inside a game; only the built EXE asks for elevation by itself.
 
-### 3. Compile to EXE (PyInstaller)
-Run the pre-configured build script:
-```bash
-build.bat
-```
-*Or manually compile using PyInstaller:*
-```bash
-pyinstaller --onefile --noconsole --uac-admin --icon icon.ico --version-file version_info.txt --name AutoClicker auto_clicker.py
-```
-The build lands in `dist/AutoClicker.exe`, a single file you can hand to anyone. It unpacks its Python runtime into a temporary folder while it runs and removes it on exit.
+Run `build.bat` to create `dist/AutoClicker.exe`.
 
-### Project Structure
-```
-auto_clicker.py        Entry point; creates the Tk root and the app
-src/app.py             UI, theming, click worker, hotkey handling
-src/mouse.py           SendInput click engine, injected-event tagging, timers
-src/hotkey.py          pynput key -> stable key name resolution
-src/pattern.py         Recorded click sequences and their timing
-src/widgets.py         The segmented control every choice on the window uses
-src/overlay.py         The click-through red frame shown while recording
-src/themes.py          Dark and light colour palettes
-src/translations.py    UI strings for the six supported languages
-icon.ico               Application icon, the Tk feather
-build.bat              One-shot PyInstaller build
-version_info.txt       Windows version resource embedded into the EXE
-```
+## License
 
----
-
-## 📄 License
-This project is open-source and available under the [MIT License](LICENSE).
+[MIT](LICENSE)
