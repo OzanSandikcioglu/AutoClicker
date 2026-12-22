@@ -2,6 +2,10 @@
 
 **🇹🇷 Türkçe: [README.tr.md](README.tr.md)**
 
+## [⬇️ Download AutoClicker.exe](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe)
+
+One file. Download it, open it, done.
+
 A premium, lightweight, and universal Auto Clicker application built with Python and Tkinter. Featuring a modern responsive UI, custom hotkey binding, multiple languages, and DirectInput support for 3D/DirectX games.
 
 > **Windows only.** The click engine is built on the Windows `SendInput` API, so the app does not run on macOS or Linux.
@@ -71,7 +75,7 @@ GitHub offers two different downloads and they are not interchangeable:
 
 | You want to... | Do this | What you actually get |
 | :--- | :--- | :--- |
-| **Just use the clicker** | Open [**Releases**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest) and download `AutoClicker.exe` | The whole app in one file. No Python, no unzipping, nothing to install. |
+| **Just use the clicker** | [**Download `AutoClicker.exe`**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe) | The whole app in one file. No Python, no unzipping, nothing to install. |
 | **Read or modify the code** | The green **Code** button → *Download ZIP*, or `git clone` | The source only, about 70 KB. It contains **no executable** - you would have to build one. |
 
 > The green **Code** button at the top of the page is the one most people press first, and it is the wrong one if you only want to run the clicker: it hands you Python files, not an app.
@@ -80,18 +84,17 @@ GitHub offers two different downloads and they are not interchangeable:
 
 ## 🚀 How to Use (Pre-compiled EXE)
 
-1. Open the [**Releases**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest) page.
-2. Download `AutoClicker.exe` from the **Assets** list. It is a single file: keep it wherever you like.
-3. Run it and accept the Windows User Account Control (UAC) prompt - it is required to send clicks into games.
-4. Set your interval, click type, and mouse button.
-5. Move the cursor onto whatever you want clicked and press **F6** (or your own hotkey) to start. Press it again to stop.
+1. [**Download `AutoClicker.exe`**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe). It is a single file: keep it wherever you like.
+2. Run it and accept the Windows User Account Control (UAC) prompt - it is required to send clicks into games.
+3. Set your interval, click type, and mouse button.
+4. Move the cursor onto whatever you want clicked and press **F6** (or your own hotkey) to start. Press it again to stop.
 
 <details>
 <summary><b>Never done this before? Open this for the step-by-step version.</b></summary>
 
 ### 1. Download the file
 
-Open the [Releases page](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest). Near the bottom there is a list headed **Assets**. Click **`AutoClicker.exe`** in that list. It lands in your **Downloads** folder. Drag it onto your desktop so you can find it easily next time.
+[**Click here**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe) and the download starts. The file lands in your **Downloads** folder. Drag it onto your desktop so you can find it easily next time.
 
 ### 2. Open the app
 

@@ -2,6 +2,10 @@
 
 **🇬🇧 English: [README.md](README.md)**
 
+## [⬇️ AutoClicker.exe'yi indir](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe)
+
+Tek dosya. İndir, aç, kullan.
+
 Fareyi senin yerine tıklayan, ücretsiz ve açık kaynak bir Windows uygulaması. Bir tuşa basıyorsun, sen durdurana kadar tıklamaya devam ediyor. Oyunlarda, sürekli aynı yere tıklamak gereken işlerde ve bilgisayar başında olmadığın zamanlarda kullanılır.
 
 > **Sadece Windows.** Tıklama motoru Windows'un `SendInput` sistemini kullanıyor, bu yüzden Mac veya Linux'ta çalışmaz.
@@ -14,9 +18,7 @@ Bilgisayar konusunda deneyimin yoksa endişelenme, buradan takip et. Her adımda
 
 ### 1. Dosyayı indir
 
-[**Bu sayfayı aç**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest). Sayfanın altında **Assets** (Dosyalar) yazan bir liste var. Oradaki **`AutoClicker.exe`** yazısına tıkla.
-
-İndirme başlar. Dosya genelde **İndirilenler** klasörüne iner.
+[**Buraya tıkla**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe), indirme başlar. Dosya genelde **İndirilenler** klasörüne iner.
 
 **İpucu:** Dosyayı masaüstüne sürüklersen her seferinde kolayca bulursun. Tek dosyadır; zip açman ya da bir şey kurman gerekmez.
 
@@ -119,7 +121,7 @@ GitHub'da iki ayrı indirme var ve bunlar birbirinin yerine geçmez:
 
 | Amacın | Ne yapmalısın | Eline ne geçer |
 | :--- | :--- | :--- |
-| **Sadece kullanmak** | [**Releases**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest) sayfasından `AutoClicker.exe` | Tek dosyada uygulamanın tamamı. Python, zip açma veya kurulum gerekmez. |
+| **Sadece kullanmak** | [**`AutoClicker.exe`'yi indir**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest/download/AutoClicker.exe) | Tek dosyada uygulamanın tamamı. Python, zip açma veya kurulum gerekmez. |
 | **Kodu okumak / değiştirmek** | Yeşil **Code** düğmesi → *Download ZIP* | Sadece kaynak kod, ~70 KB. İçinde **uygulama yok**, kendin derlemen gerekir. |
 
 > Sayfanın üstündeki yeşil **Code** düğmesi herkesin ilk bastığı düğmedir ve sadece uygulamayı kullanmak istiyorsan **yanlış olanıdır**: sana Python dosyaları verir, uygulamayı değil.
