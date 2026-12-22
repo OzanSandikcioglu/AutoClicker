@@ -3,7 +3,7 @@
 ==============================================================
                              Türkçe için: OKU-BENI.txt
 
-The AutoClicker.exe in this folder clicks the mouse for you.
+AutoClicker.exe clicks the mouse for you.
 Press a key and it keeps clicking until you stop it.
 
 
@@ -11,9 +11,8 @@ Press a key and it keeps clicking until you stop it.
 --------------------------------------------------------------
 Double-click AutoClicker.exe.
 
-IMPORTANT: do not move AutoClicker.exe somewhere else on its
-own. It cannot start without the "_internal" folder beside it.
-If you need to move it, move the whole folder.
+It is a single file: keep it anywhere, or send it to a
+friend on its own. It takes a few seconds to appear.
 
 
 2) THE WINDOWS THAT APPEAR ON THE FIRST RUN
@@ -27,9 +26,9 @@ Up to two windows can show up. Both are normal.
 
 * A window asking you to allow the program to make changes
   to your device:
-  Say "Yes". If you refuse, the app still opens, but its
-  clicks will not work in some games, because Windows blocks
-  unprivileged programs from sending clicks into them.
+  Say "Yes". The app does not start without it, because
+  Windows blocks unprivileged programs from sending clicks
+  into some games.
 
 
 3) USING IT
@@ -84,9 +83,10 @@ To get it back:
 
 6) REMOVING IT
 --------------------------------------------------------------
-Drag this folder to the recycle bin, that is all. The program
-installs nothing, touches no registry keys, and writes no
-files anywhere else.
+Delete AutoClicker.exe, that is all. The program installs
+nothing and touches no registry keys. While it runs it
+unpacks itself into a temporary folder, which it removes
+when you close it.
 
 
 7) PATTERN MODE

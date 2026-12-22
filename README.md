@@ -71,7 +71,7 @@ GitHub offers two different downloads and they are not interchangeable:
 
 | You want to... | Do this | What you actually get |
 | :--- | :--- | :--- |
-| **Just use the clicker** | Open [**Releases**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest) and download `AutoClicker-v1.7.0-win64.zip` | The ready-to-run app, about 12 MB. No Python, no building. |
+| **Just use the clicker** | Open [**Releases**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest) and download `AutoClicker.exe` | The whole app in one file. No Python, no unzipping, nothing to install. |
 | **Read or modify the code** | The green **Code** button → *Download ZIP*, or `git clone` | The source only, about 70 KB. It contains **no executable** - you would have to build one. |
 
 > The green **Code** button at the top of the page is the one most people press first, and it is the wrong one if you only want to run the clicker: it hands you Python files, not an app.
@@ -81,35 +81,21 @@ GitHub offers two different downloads and they are not interchangeable:
 ## 🚀 How to Use (Pre-compiled EXE)
 
 1. Open the [**Releases**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest) page.
-2. Download `AutoClicker-v1.7.0-win64.zip` from the **Assets** list.
-3. **Extract the whole folder.** `AutoClicker.exe` needs the `_internal` folder that sits next to it; copying the `.exe` out on its own will not start.
-4. Run `AutoClicker.exe` and accept the Windows User Account Control (UAC) prompt - it is required to send clicks into games.
-5. Set your interval, click type, and mouse button.
-6. Move the cursor onto whatever you want clicked and press **F6** (or your own hotkey) to start. Press it again to stop.
+2. Download `AutoClicker.exe` from the **Assets** list. It is a single file: keep it wherever you like.
+3. Run it and accept the Windows User Account Control (UAC) prompt - it is required to send clicks into games.
+4. Set your interval, click type, and mouse button.
+5. Move the cursor onto whatever you want clicked and press **F6** (or your own hotkey) to start. Press it again to stop.
 
 <details>
 <summary><b>Never done this before? Open this for the step-by-step version.</b></summary>
 
 ### 1. Download the file
 
-Open the [Releases page](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest). Near the bottom there is a list headed **Assets**. Click **`AutoClicker-v1.7.0-win64.zip`** in that list. It lands in your **Downloads** folder.
+Open the [Releases page](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest). Near the bottom there is a list headed **Assets**. Click **`AutoClicker.exe`** in that list. It lands in your **Downloads** folder. Drag it onto your desktop so you can find it easily next time.
 
-### 2. Unzip it - do not skip this
+### 2. Open the app
 
-What you downloaded is a **zip file**: a compressed box with a lot of files inside it. You have to take them out first.
-
-1. **Right-click** `AutoClicker-v1.7.0-win64.zip`.
-2. Choose **Extract All...**
-3. Press **Extract** in the window that opens.
-4. A new window appears with a folder called **AutoClicker** in it.
-
-> ⚠️ **This is where almost everyone goes wrong.** Double-clicking the zip and running `AutoClicker.exe` from inside it. Windows lets you, but **the app will not start**, because it cannot work without the `_internal` folder next to it. Extract first.
-
-**Tip:** drag the **AutoClicker** folder onto your desktop so you can find it easily next time.
-
-### 3. Open the app
-
-Go into the **AutoClicker** folder and double-click **AutoClicker.exe**.
+Double-click **AutoClicker.exe**. It takes a few seconds to appear, because it unpacks itself first.
 
 Up to two windows can appear. Both are normal:
 
@@ -119,16 +105,16 @@ This means Windows has not seen the app before - not that it is harmful. Click t
 
 **🛡️ A window asking "Do you want to allow this app to make changes to your device?"**
 
-Say **Yes**. Without it the app still opens, but **its clicks will not work in some games**: Windows blocks unprivileged programs from sending clicks into them.
+Say **Yes**. The app does not start without it, because Windows blocks unprivileged programs from sending clicks into some games.
 
-### 4. Set it up
+### 3. Set it up
 
 - **Click Interval** - how long between clicks. Four boxes: Hours / Min / Sec / ms. Digits only. `100` in the ms box means ten clicks a second; for something slow, put `1` in the Sec box.
 - **Click Type** - `Single` a normal click, `Double` a double click, `Hold` holds the button down (for mining, continuous fire, and so on).
 - **Mouse Btn** - which button gets clicked: Left, Right or Middle.
 - **Hotkey** - the start/stop key, **F6** to begin with. To change it, click the button and then press the key you want; a mouse side button works too. **Esc** cancels.
 
-### 5. Run it
+### 4. Run it
 
 1. Move the mouse pointer over the thing you want clicked.
 2. Press **F6** (or click the blue **START** bar).
@@ -139,7 +125,7 @@ Clicks go wherever the pointer is sitting, so put the pointer in place first, th
 
 ### Removing it
 
-Drag the **AutoClicker** folder to the recycle bin. That is all - the app installs nothing, writes nothing to the registry, and leaves no files anywhere else.
+Delete **AutoClicker.exe**. That is all - the app installs nothing and writes nothing to the registry. While it runs it unpacks itself into a temporary folder, which it removes when you close it.
 
 </details>
 
@@ -148,7 +134,7 @@ Drag the **AutoClicker** folder to the recycle bin. That is all - the app instal
 ## 🧩 Troubleshooting
 
 **Windows Defender or my antivirus flags the download.**
-Auto clickers inject synthetic input, which is exactly what input-stealing malware does, so heuristic scanners flag them as a matter of course. The build is deliberately shipped as an unpacked `--onedir` folder with embedded version information to reduce this, but a fresh executable with no download reputation can still be flagged. Build it yourself from source (below) if you would rather not trust the release binary.
+Auto clickers inject synthetic input, which is exactly what input-stealing malware does, so heuristic scanners flag them as a matter of course. The EXE is also unsigned, and a single-file build unpacks itself when it starts, which some scanners distrust on its own. Only a code signing certificate really settles that. Build it yourself from source (below) if you would rather not trust the release binary.
 
 **I ran it once, then the file disappeared - after closing it or after a restart.**
 The app did not delete itself: Windows Defender quarantined it. An unsigned executable whose whole job is injecting input is the exact shape its cloud protection ("block at first sight") and its potentially-unwanted-app filter act on, and that verdict often arrives *after* the first run or at the next scan - which is why the file seems to vanish on its own later. Open **Windows Security -> Protection history** to find the entry; if you trust the build you can restore it from there and add an exclusion.
@@ -171,8 +157,8 @@ Note that a bound mouse button keeps doing its normal job as well. Binding `Mous
 **The hotkey does nothing while I am editing an interval box.**
 That is intentional for hotkeys bound to an ordinary character or digit, so typing `5` into a box cannot start the clicker. Function keys such as `F6` are unaffected, and stopping is never blocked.
 
-**Nothing happens when I double-click the `.exe`.**
-The `_internal` folder must sit next to it - see step 3 above.
+**"Failed to load Python DLL" when opening the `.exe`.**
+That is a build from before v1.8.0, which only worked with its `_internal` folder beside it. Download the current `AutoClicker.exe`; it is one self-contained file.
 
 ---
 
@@ -202,9 +188,9 @@ build.bat
 ```
 *Or manually compile using PyInstaller:*
 ```bash
-pyinstaller --onedir --noconsole --uac-admin --version-file version_info.txt --name AutoClicker auto_clicker.py
+pyinstaller --onefile --noconsole --uac-admin --icon icon.ico --version-file version_info.txt --name AutoClicker auto_clicker.py
 ```
-The build lands in `dist/AutoClicker/`. Distribute that entire folder as a zip - `--onedir` keeps the Python runtime beside the executable instead of unpacking it at startup, which is both faster and far less likely to trip antivirus heuristics.
+The build lands in `dist/AutoClicker.exe`, a single file you can hand to anyone. It unpacks its Python runtime into a temporary folder while it runs and removes it on exit.
 
 ### Project Structure
 ```
@@ -217,6 +203,7 @@ src/widgets.py         The segmented control every choice on the window uses
 src/overlay.py         The click-through red frame shown while recording
 src/themes.py          Dark and light colour palettes
 src/translations.py    UI strings for the six supported languages
+icon.ico               Application icon, the Tk feather
 build.bat              One-shot PyInstaller build
 version_info.txt       Windows version resource embedded into the EXE
 ```

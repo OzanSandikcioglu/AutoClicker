@@ -3,8 +3,7 @@
 ==============================================================
                               For English: README.txt
 
-Bu klasördeki AutoClicker.exe programı fareyi senin yerine
-tıklar. Bir tuşa basarsın, sen durdurana kadar tıklamaya
+AutoClicker.exe programı fareyi senin yerine tıklar. Bir tuşa basarsın, sen durdurana kadar tıklamaya
 devam eder.
 
 
@@ -12,9 +11,8 @@ devam eder.
 --------------------------------------------------------------
 AutoClicker.exe dosyasına çift tıkla.
 
-ÖNEMLİ: AutoClicker.exe dosyasını tek başına başka bir yere
-taşıma. Yanındaki "_internal" klasörü olmadan açılmaz.
-Taşıman gerekirse klasörün tamamını taşı.
+Tek dosyadır: istediğin yere taşıyabilir, arkadaşına
+tek başına gönderebilirsin. Açılması birkaç saniye sürer.
 
 
 2) AÇILIRKEN ÇIKAN PENCERELER
@@ -28,10 +26,9 @@ Taşıman gerekirse klasörün tamamını taşı.
 
 * Programın cihazında değişiklik yapmasına izin vermeni
   isteyen pencere:
-  "Evet" de. İzin vermezsen program yine açılır ama bazı
-  oyunlarda tıklamaları çalışmaz. Bunun sebebi Windows'un,
-  izinsiz programların oyunlara tıklama göndermesini
-  engellemesidir.
+  "Evet" de. İzin vermezsen program açılmaz. İzin
+  gerekli, çünkü Windows izinsiz programların bazı
+  oyunlara tıklama göndermesini engeller.
 
 
 3) KULLANIMI
@@ -86,9 +83,10 @@ Geri almak için:
 
 6) SİLMEK İSTERSEN
 --------------------------------------------------------------
-Bu klasörü çöp kutusuna at, o kadar. Program bilgisayara
-kurulum yapmaz, kayıt defterine dokunmaz, başka hiçbir yere
-dosya yazmaz.
+AutoClicker.exe dosyasını çöp kutusuna at, o kadar.
+Program kurulum yapmaz, kayıt defterine dokunmaz.
+Çalışırken kendini geçici bir klasöre açar ve kapatınca
+orayı siler.
 
 
 7) DESEN MODU

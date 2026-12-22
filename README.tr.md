@@ -14,26 +14,15 @@ Bilgisayar konusunda deneyimin yoksa endişelenme, buradan takip et. Her adımda
 
 ### 1. Dosyayı indir
 
-[**Bu sayfayı aç**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest). Sayfanın altında **Assets** (Dosyalar) yazan bir liste var. Oradaki **`AutoClicker-v1.7.0-win64.zip`** yazısına tıkla.
+[**Bu sayfayı aç**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest). Sayfanın altında **Assets** (Dosyalar) yazan bir liste var. Oradaki **`AutoClicker.exe`** yazısına tıkla.
 
 İndirme başlar. Dosya genelde **İndirilenler** klasörüne iner.
 
-### 2. Zip'ten çıkar — bu adımı sakın atlama
+**İpucu:** Dosyayı masaüstüne sürüklersen her seferinde kolayca bulursun. Tek dosyadır; zip açman ya da bir şey kurman gerekmez.
 
-İndirdiğin şey bir **zip dosyası**, yani içine bir sürü dosya konmuş sıkıştırılmış bir kutu. Önce kutuyu açman gerekiyor:
+### 2. Uygulamayı aç
 
-1. `AutoClicker-v1.7.0-win64.zip` dosyasına **sağ tıkla**.
-2. **Tümünü ayıkla...** seçeneğine tıkla.
-3. Açılan pencerede **Ayıkla** düğmesine bas.
-4. Karşına yeni bir pencere açılır, içinde **AutoClicker** adlı bir klasör görürsün.
-
-> ⚠️ **En sık yapılan hata buradadır.** Zip dosyasına çift tıklayıp içindeki `AutoClicker.exe`'yi oradan çalıştırmak. Windows buna izin verir ama **uygulama açılmaz**, çünkü yanındaki `_internal` klasörü olmadan çalışamaz. Önce mutlaka "Tümünü ayıkla" yap.
-
-**İpucu:** Çıkan **AutoClicker** klasörünü masaüstüne sürükleyip bırakırsan her seferinde kolayca bulursun.
-
-### 3. Uygulamayı aç
-
-**AutoClicker** klasörünün içine gir ve **AutoClicker.exe** dosyasına çift tıkla.
+**AutoClicker.exe** dosyasına çift tıkla. Önce kendini açtığı için ekrana gelmesi birkaç saniye sürer.
 
 Karşına iki pencere çıkabilir. İkisi de normaldir:
 
@@ -43,9 +32,9 @@ Bu, Windows'un uygulamayı daha önce hiç görmediği anlamına gelir — zarar
 
 **🛡️ "Bu uygulamanın cihazınızda değişiklik yapmasına izin ver..." diye soran pencere**
 
-**Evet** de. Bu izni vermezsen uygulama açılır ama **bazı oyunlarda tıklamaları çalışmaz**. Windows, izin verilmemiş programların oyunlara tıklama göndermesini engelliyor.
+**Evet** de. Bu izni vermezsen uygulama açılmaz. İzin gerekli, çünkü Windows izinsiz programların bazı oyunlara tıklama göndermesini engelliyor.
 
-### 4. Ayarlarını yap
+### 3. Ayarlarını yap
 
 Uygulama açıldığında:
 
@@ -54,7 +43,7 @@ Uygulama açıldığında:
 - **Fare Btn**: Hangi tuş tıklansın — Sol, Sağ veya Orta.
 - **Kısayol**: Başlat/durdur tuşu. Başlangıçta **F6**'dır. Değiştirmek istersen butona tıkla, sonra istediğin tuşa bas. Farenin yan tuşlarını da kullanabilirsin. Vazgeçersen **Esc**'e bas.
 
-### 5. Çalıştır
+### 4. Çalıştır
 
 1. Fareyi tıklanmasını istediğin yerin üzerine getir.
 2. **F6**'ya bas (veya alttaki mavi **BAŞLAT** düğmesine tıkla).
@@ -65,7 +54,7 @@ Tıklamalar farenin durduğu yere gider, o yüzden önce fareyi doğru yere koy,
 
 ### Silmek istersen
 
-**AutoClicker** klasörünü çöp kutusuna at, o kadar. Bu uygulama bilgisayara kurulum yapmaz, kayıt defterine dokunmaz, başka hiçbir yere dosya yazmaz.
+**AutoClicker.exe** dosyasını çöp kutusuna at, o kadar. Uygulama kurulum yapmaz, kayıt defterine dokunmaz. Çalışırken kendini geçici bir klasöre açar ve kapatınca orayı siler.
 
 ---
 
@@ -130,7 +119,7 @@ GitHub'da iki ayrı indirme var ve bunlar birbirinin yerine geçmez:
 
 | Amacın | Ne yapmalısın | Eline ne geçer |
 | :--- | :--- | :--- |
-| **Sadece kullanmak** | [**Releases**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest) sayfasından `AutoClicker-v1.7.0-win64.zip` | Çalışmaya hazır uygulama, ~12 MB. Python gerekmez. |
+| **Sadece kullanmak** | [**Releases**](https://github.com/OzanSandikcioglu/AutoClicker/releases/latest) sayfasından `AutoClicker.exe` | Tek dosyada uygulamanın tamamı. Python, zip açma veya kurulum gerekmez. |
 | **Kodu okumak / değiştirmek** | Yeşil **Code** düğmesi → *Download ZIP* | Sadece kaynak kod, ~70 KB. İçinde **uygulama yok**, kendin derlemen gerekir. |
 
 > Sayfanın üstündeki yeşil **Code** düğmesi herkesin ilk bastığı düğmedir ve sadece uygulamayı kullanmak istiyorsan **yanlış olanıdır**: sana Python dosyaları verir, uygulamayı değil.
@@ -140,7 +129,7 @@ GitHub'da iki ayrı indirme var ve bunlar birbirinin yerine geçmez:
 ## 🧩 Sorun Giderme
 
 **Windows Defender veya antivirüsüm dosyayı engelliyor.**
-Otomatik tıklayıcılar bilgisayara yapay fare girdisi gönderir; bilgi çalan zararlı yazılımlar da aynı şeyi yapar, bu yüzden tarayıcılar bu tür programları sık sık işaretler. Bu yüzden uygulama sıkıştırılmamış bir klasör olarak ve sürüm bilgisi gömülü şekilde dağıtılıyor, ama yine de işaretlenebilir. Güvenmiyorsan aşağıdaki adımlarla kendin derleyebilirsin.
+Otomatik tıklayıcılar bilgisayara yapay fare girdisi gönderir; bilgi çalan zararlı yazılımlar da aynı şeyi yapar, bu yüzden tarayıcılar bu tür programları sık sık işaretler. Ayrıca EXE imzasız ve tek dosya olduğu için açılırken kendini geçici klasöre çıkarıyor; bazı tarayıcılar buna da şüpheyle bakar. Bunu kesin olarak çözen tek şey kod imzalama sertifikasıdır. Güvenmiyorsan aşağıdaki adımlarla kendin derleyebilirsin.
 
 **Bir kez çalıştırdım, sonra dosya kayboldu — kapatınca ya da bilgisayarı yeniden başlatınca.**
 Uygulama kendini silmedi: **Windows Defender karantinaya aldı.** İmzasız ve işi fare girdisi göndermek olan bir program, bulut korumasının ve "istenmeyen uygulama" filtresinin tam hedefindedir; karar çoğu zaman ilk çalıştırmadan *sonra* gelir, o yüzden dosya kendi kendine kaybolmuş gibi görünür. **Windows Güvenliği → Koruma geçmişi** bölümünde kaydı bulabilirsin; güveniyorsan oradan geri yükleyip hariç tutma ekleyebilirsin.
@@ -160,8 +149,8 @@ Bağladığın fare tuşu normal işini yapmaya da devam eder; `Mouse 5`'i bağl
 **Kutulara yazı yazarken kısayol çalışmıyor.**
 Kısayolu harf ya da rakama bağladıysan bu bilerek yapılmıştır: kutuya `5` yazarken tıklayıcının başlaması istenmez. `F6` gibi fonksiyon tuşları etkilenmez, ve **durdurma hiçbir zaman engellenmez**.
 
-**`.exe`'ye çift tıklıyorum, hiçbir şey olmuyor.**
-`_internal` klasörünün onun yanında olması gerekir — yukarıdaki 2. adıma bak.
+**`.exe`'yi açınca "Failed to load Python DLL" hatası çıkıyor.**
+Bu, v1.8.0'dan eski bir sürüm; yanında `_internal` klasörü olmadan çalışmıyordu. Güncel `AutoClicker.exe`'yi indir, tek başına çalışır.
 
 ---
 
@@ -190,9 +179,9 @@ build.bat
 ```
 *Veya elle:*
 ```bash
-pyinstaller --onedir --noconsole --uac-admin --version-file version_info.txt --name AutoClicker auto_clicker.py
+pyinstaller --onefile --noconsole --uac-admin --icon icon.ico --version-file version_info.txt --name AutoClicker auto_clicker.py
 ```
-Sonuç `dist/AutoClicker/` klasörüne çıkar. O klasörün tamamını zip olarak dağıt — `--onedir`, Python çalışma ortamını exe'nin yanında tutar; hem daha hızlı açılır hem de antivirüs sezgisellerini çok daha az tetikler.
+Sonuç `dist/AutoClicker.exe` olarak çıkar; doğrudan herkese gönderebileceğin tek dosyadır. Çalışırken Python ortamını geçici bir klasöre açar, kapanınca siler.
 
 ### Dosya yapısı
 ```
@@ -205,6 +194,7 @@ src/widgets.py         Arayüzdeki her seçimin kullandığı segment kontrolü
 src/overlay.py         Kayıt sırasındaki tıklama geçirgen kırmızı çerçeve
 src/themes.py          Karanlık ve aydınlık renk paletleri
 src/translations.py    Altı dilin arayüz metinleri
+icon.ico               Uygulama simgesi (Tk tüyü)
 build.bat              Tek adımda PyInstaller derlemesi
 version_info.txt       EXE'ye gömülen Windows sürüm bilgisi
 ```
